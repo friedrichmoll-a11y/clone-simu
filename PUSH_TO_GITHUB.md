@@ -6,8 +6,14 @@
 2. Dann lokal im Exportordner:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\publish_to_github.ps1 -RemoteUrl <DEIN-REPO-URL>
+.\publish_to_github.cmd https://github.com/USERNAME/REPO.git
 ```
+
+Wichtig:
+
+- Den Ordnerpfad immer in Anfuehrungszeichen setzen, wenn Leerzeichen enthalten sind.
+- Die Remote-URL ohne `<` und `>` eingeben.
+- Wenn das Repository privat ist, kann Git nach Benutzername/Token fragen.
 
 ## Optional
 
