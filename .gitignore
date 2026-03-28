@@ -1,0 +1,13 @@
+.pio/
+.git/
+node_modules/
+output/
+debug_logs/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+*.orig
+.DS_Store
+Thumbs.db

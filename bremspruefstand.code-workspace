@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "path": "bremspruefstand"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.pio": false
+    },
+    "search.exclude": {
+      "**/.pio": true
+    },
+    "wokwi.hidePersonalInfo": true
+  }
+}
