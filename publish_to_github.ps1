@@ -1,11 +1,11 @@
-$ErrorActionPreference = "Stop"
-
 param(
   [string]$RemoteUrl
 )
 
+$ErrorActionPreference = "Stop"
+
 if (-not $RemoteUrl) {
-  $RemoteUrl = Read-Host "GitHub Remote URL fuer v1 eingeben"
+  $RemoteUrl = Read-Host "https://github.com/friedrichmoll-a11y/clone-simu"
 }
 
 if (-not $RemoteUrl) {
