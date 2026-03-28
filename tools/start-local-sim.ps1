@@ -21,8 +21,6 @@ if ($pythonCmd.Name -ieq "py.exe") {
   $pythonArgs = @()
 }
 
-$p2Bridge = Join-Path $root "tools\\p2_bridge_server.py"
-$p2BridgeArg = ".\\tools\\p2_bridge_server.py"
 $sourceAnalysis = Join-Path $root "simulation_analyse.html"
 $standaloneAnalysis = Join-Path $root "bremspruefstand_analyse_standalone.html"
 
@@ -63,19 +61,12 @@ foreach ($candidate in $analysisCandidates) {
   }
 }
 
-if (-not (Test-Path $p2Bridge)) {
-  throw "P2 bridge file not found: $p2Bridge"
-}
-
 if (-not $analysis) {
   throw "No analysis HTML file found in $root"
 }
 
 Write-Host "Preparing local simulation..." -ForegroundColor Cyan
 Stop-StalePythonProcesses -Patterns @("simulator_auto.py", "tools\\p2_bridge_server.py", "-m http.server")
-
-Write-Host "Starting P2 bridge server..." -ForegroundColor Cyan
-Start-Process -FilePath $python -ArgumentList ($pythonArgs + @($p2BridgeArg)) -WorkingDirectory $root
 
 Write-Host "Starting local web server..." -ForegroundColor Cyan
 $listener = [System.Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
@@ -105,26 +96,8 @@ if (-not $ok) {
   throw "Local web server did not become ready for $url"
 }
 
-$p2Ready = $false
-for ($i = 0; $i -lt 25; $i++) {
-  Start-Sleep -Milliseconds 200
-  try {
-    $p2Response = Invoke-WebRequest -Uri "http://127.0.0.1:8765/api/p2/state" -UseBasicParsing -TimeoutSec 2
-    if ($p2Response.StatusCode -eq 200) {
-      $p2Ready = $true
-      break
-    }
-  } catch {
-  }
-}
-
 Write-Host "Using analysis file: $analysisName" -ForegroundColor DarkCyan
 Write-Host "Local URL: $url" -ForegroundColor DarkCyan
-if ($p2Ready) {
-  Write-Host "P2 bridge ready on http://127.0.0.1:8765/api/p2/state" -ForegroundColor DarkCyan
-} else {
-  Write-Host "P2 bridge did not answer in time; P1 still starts and P2 can reconnect later." -ForegroundColor Yellow
-}
 Write-Host "Opening analysis view..." -ForegroundColor Cyan
 Start-Process $url
 
